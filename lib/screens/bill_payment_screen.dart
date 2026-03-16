@@ -27,6 +27,7 @@ class BillPaymentScreen extends StatelessWidget {
           _buildBillOption(context, 'Water Utility', Icons.water_drop, Colors.lightBlue),
           _buildBillOption(context, 'Credit Card', Icons.credit_card, AppTheme.primaryBlue),
           _buildBillOption(context, 'Mobile Postpaid', Icons.phone_android, Colors.green),
+          _buildBillOption(context, 'Insurance', Icons.health_and_safety, Colors.teal),
         ],
       ),
     );
@@ -65,11 +66,45 @@ class BillPaymentScreen extends StatelessWidget {
         ),
         trailing: const Icon(Icons.chevron_right, color: AppTheme.textLight),
         onTap: () {
-          // In a real app, this would navigate to a specific biller form
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text('Selected $title payment')),
-          );
+          _showPaymentConfirmation(context, title);
         },
+      ),
+    );
+  }
+
+  void _showPaymentConfirmation(BuildContext context, String billType) {
+    showDialog(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Text('Confirm $billType Payment'),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text('Are you sure you want to proceed to pay your $billType bill?'),
+            const SizedBox(height: 16),
+            const Text('Amount:', style: TextStyle(color: AppTheme.textLight)),
+            const Text('\$50.00', style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold)),
+          ],
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context),
+            child: const Text('Cancel', style: TextStyle(color: AppTheme.textLight)),
+          ),
+          ElevatedButton(
+            onPressed: () {
+              Navigator.pop(context); // Close dialog
+              ScaffoldMessenger.of(context).showSnackBar(
+                SnackBar(
+                  content: Text('$billType Payment Successful!'),
+                  backgroundColor: AppTheme.success,
+                ),
+              );
+            },
+            child: const Text('Confirm'),
+          ),
+        ],
       ),
     );
   }

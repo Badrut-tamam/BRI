@@ -17,6 +17,8 @@ class _DashboardScreenState extends State<DashboardScreen> {
     if (index == 1) {
       Navigator.pushNamed(context, '/history');
     } else if (index == 2) {
+      Navigator.pushNamed(context, '/cards');
+    } else if (index == 3) {
       Navigator.pushNamed(context, '/profile');
     }
   }
@@ -44,9 +46,11 @@ class _DashboardScreenState extends State<DashboardScreen> {
         onTap: _onItemTapped,
         selectedItemColor: AppTheme.primaryBlue,
         unselectedItemColor: AppTheme.textLight,
+        type: BottomNavigationBarType.fixed,
         items: const [
           BottomNavigationBarItem(icon: Icon(Icons.home), label: 'Home'),
-          BottomNavigationBarItem(icon: Icon(Icons.receipt_long), label: 'History'),
+          BottomNavigationBarItem(icon: Icon(Icons.receipt_long), label: 'Transactions'),
+          BottomNavigationBarItem(icon: Icon(Icons.credit_card), label: 'Cards'),
           BottomNavigationBarItem(icon: Icon(Icons.person), label: 'Profile'),
         ],
       ),
@@ -141,8 +145,11 @@ class _DashboardScreenState extends State<DashboardScreen> {
             ),
           ),
           const SizedBox(height: 16),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          GridView.count(
+            crossAxisCount: 4,
+            shrinkWrap: true,
+            physics: const NeverScrollableScrollPhysics(),
+            childAspectRatio: 0.8,
             children: [
               _buildActionItem(
                 context, 
@@ -167,9 +174,9 @@ class _DashboardScreenState extends State<DashboardScreen> {
               ),
               _buildActionItem(
                 context, 
-                icon: Icons.history, 
-                label: 'History', 
-                route: '/history',
+                icon: Icons.qr_code_2, 
+                label: 'QR Pay', 
+                route: '/transfer', // We'll assume QR is inside transfer for now or handles QR specifically
                 color: Colors.purple,
               ),
             ],
@@ -183,6 +190,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
     return GestureDetector(
       onTap: () => Navigator.pushNamed(context, route),
       child: Column(
+        mainAxisSize: MainAxisSize.min,
         children: [
           Container(
             padding: const EdgeInsets.all(16),
@@ -195,6 +203,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
           const SizedBox(height: 8),
           Text(
             label,
+            textAlign: TextAlign.center,
             style: const TextStyle(
               fontSize: 12,
               fontWeight: FontWeight.w600,
@@ -224,7 +233,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                 ),
               ),
               TextButton(
-                onPressed: () {},
+                onPressed: () => Navigator.pushNamed(context, '/history'),
                 child: const Text('See All'),
               ),
             ],

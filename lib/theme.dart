@@ -21,7 +21,8 @@ class AppTheme {
       useMaterial3: true,
       primaryColor: primaryBlue,
       scaffoldBackgroundColor: background,
-      colorScheme: const ColorScheme.light(
+      colorScheme: ColorScheme.fromSeed(
+        seedColor: primaryBlue,
         primary: primaryBlue,
         secondary: primaryBlue,
         surface: surfaceWhite,
@@ -35,7 +36,6 @@ class AppTheme {
           color: surfaceWhite,
           fontSize: 18,
           fontWeight: FontWeight.w600,
-          fontFamily: 'Roboto',
         ),
       ),
       elevatedButtonTheme: ElevatedButtonThemeData(
@@ -50,16 +50,6 @@ class AppTheme {
           textStyle: const TextStyle(
             fontSize: 16, 
             fontWeight: FontWeight.w600,
-            fontFamily: 'Roboto',
-          ),
-        ),
-      ),
-      textButtonTheme: TextButtonThemeData(
-        style: TextButton.styleFrom(
-          foregroundColor: primaryBlue,
-          textStyle: const TextStyle(
-            fontWeight: FontWeight.w600,
-            fontFamily: 'Roboto',
           ),
         ),
       ),
@@ -79,33 +69,15 @@ class AppTheme {
           borderRadius: BorderRadius.circular(12),
           borderSide: const BorderSide(color: primaryBlue, width: 2),
         ),
-        errorBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(12),
-          borderSide: const BorderSide(color: error),
-        ),
         labelStyle: const TextStyle(color: textLight),
-        hintStyle: TextStyle(color: Colors.grey.shade400),
-      ),
-      cardTheme: CardTheme(
-        color: surfaceWhite,
-        elevation: 2,
-        shadowColor: Colors.black.withOpacity(0.05),
-        surfaceTintColor: Colors.transparent, // Disable material 3 surface tint
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(16),
-        ),
-        margin: EdgeInsets.zero,
       ),
       textTheme: const TextTheme(
-        displayLarge: TextStyle(color: textDark, fontWeight: FontWeight.bold, fontFamily: 'Roboto'),
-        displayMedium: TextStyle(color: textDark, fontWeight: FontWeight.bold, fontFamily: 'Roboto'),
-        displaySmall: TextStyle(color: textDark, fontWeight: FontWeight.bold, fontFamily: 'Roboto'),
-        headlineMedium: TextStyle(color: textDark, fontWeight: FontWeight.bold, fontFamily: 'Roboto'),
-        titleLarge: TextStyle(color: textDark, fontWeight: FontWeight.w600, fontFamily: 'Roboto'),
-        titleMedium: TextStyle(color: textDark, fontWeight: FontWeight.w600, fontFamily: 'Roboto'),
-        bodyLarge: TextStyle(color: textDark, fontFamily: 'Roboto'),
-        bodyMedium: TextStyle(color: textDark, fontFamily: 'Roboto'),
-        bodySmall: TextStyle(color: textLight, fontFamily: 'Roboto'),
+        headlineMedium: TextStyle(color: textDark, fontWeight: FontWeight.bold),
+        titleLarge: TextStyle(color: textDark, fontWeight: FontWeight.w600),
+        titleMedium: TextStyle(color: textDark, fontWeight: FontWeight.w600),
+        bodyLarge: TextStyle(color: textDark),
+        bodyMedium: TextStyle(color: textDark),
+        bodySmall: TextStyle(color: textLight),
       ),
     );
   }

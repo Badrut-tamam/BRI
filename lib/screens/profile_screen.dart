@@ -11,13 +11,15 @@ class ProfileScreen extends StatefulWidget {
 }
 
 class _ProfileScreenState extends State<ProfileScreen> {
-  int _selectedIndex = 2;
+  int _selectedIndex = 3;
 
   void _onItemTapped(int index) {
     if (index == 0) {
       Navigator.pushReplacementNamed(context, '/dashboard');
     } else if (index == 1) {
       Navigator.pushReplacementNamed(context, '/history');
+    } else if (index == 2) {
+      Navigator.pushReplacementNamed(context, '/cards');
     }
   }
 
@@ -62,9 +64,11 @@ class _ProfileScreenState extends State<ProfileScreen> {
         onTap: _onItemTapped,
         selectedItemColor: AppTheme.primaryBlue,
         unselectedItemColor: AppTheme.textLight,
+        type: BottomNavigationBarType.fixed,
         items: const [
           BottomNavigationBarItem(icon: Icon(Icons.home), label: 'Home'),
-          BottomNavigationBarItem(icon: Icon(Icons.receipt_long), label: 'History'),
+          BottomNavigationBarItem(icon: Icon(Icons.receipt_long), label: 'Transactions'),
+          BottomNavigationBarItem(icon: Icon(Icons.credit_card), label: 'Cards'),
           BottomNavigationBarItem(icon: Icon(Icons.person), label: 'Profile'),
         ],
       ),

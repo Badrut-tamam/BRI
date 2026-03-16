@@ -7,6 +7,7 @@ import 'package:bri/screens/transfer_screen.dart';
 import 'package:bri/screens/bill_payment_screen.dart';
 import 'package:bri/screens/topup_screen.dart';
 import 'package:bri/screens/history_screen.dart';
+import 'package:bri/screens/cards_screen.dart';
 import 'package:bri/screens/profile_screen.dart';
 
 void main() {
@@ -31,6 +32,7 @@ class MBankingApp extends StatelessWidget {
         '/payment': (context) => const BillPaymentScreen(),
         '/topup': (context) => const TopupScreen(),
         '/history': (context) => const HistoryScreen(),
+        '/cards': (context) => const CardsScreen(),
         '/profile': (context) => const ProfileScreen(),
       },
     );

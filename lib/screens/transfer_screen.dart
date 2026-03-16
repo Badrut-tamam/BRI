@@ -70,7 +70,7 @@ class _TransferScreenState extends State<TransferScreen> {
               'Transfer Details',
               style: TextStyle(
                 fontSize: 18,
-                fontWeight: bold,
+                fontWeight: FontWeight.bold,
                 color: AppTheme.textDark,
               ),
             ),
@@ -164,5 +164,3 @@ class _TransferScreenState extends State<TransferScreen> {
   }
 }
 
-// Ensure bold is defined or use FontWeight.bold properly
-const FontWeight bold = FontWeight.bold;

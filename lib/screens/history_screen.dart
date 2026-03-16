@@ -17,6 +17,8 @@ class _HistoryScreenState extends State<HistoryScreen> {
     if (index == 0) {
       Navigator.pushReplacementNamed(context, '/dashboard');
     } else if (index == 2) {
+      Navigator.pushReplacementNamed(context, '/cards');
+    } else if (index == 3) {
       Navigator.pushReplacementNamed(context, '/profile');
     }
   }
@@ -186,9 +188,11 @@ class _HistoryScreenState extends State<HistoryScreen> {
         onTap: _onItemTapped,
         selectedItemColor: AppTheme.primaryBlue,
         unselectedItemColor: AppTheme.textLight,
+        type: BottomNavigationBarType.fixed,
         items: const [
           BottomNavigationBarItem(icon: Icon(Icons.home), label: 'Home'),
-          BottomNavigationBarItem(icon: Icon(Icons.receipt_long), label: 'History'),
+          BottomNavigationBarItem(icon: Icon(Icons.receipt_long), label: 'Transactions'),
+          BottomNavigationBarItem(icon: Icon(Icons.credit_card), label: 'Cards'),
           BottomNavigationBarItem(icon: Icon(Icons.person), label: 'Profile'),
         ],
       ),
